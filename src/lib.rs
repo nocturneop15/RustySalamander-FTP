@@ -127,7 +127,7 @@ fn home_dir() -> Option<PathBuf> {
 impl Plugin for FtpPlugin {
     const ID: &'static str = "ftp";
     const VERSION: &'static str = env!("CARGO_PKG_VERSION");
-    const UPDATES: Updates = Updates { repo: "nocturneop15/RustySalamander", tag: "ftp-v", changelog: "plugins/ftp/CHANGELOG.md" };
+    const UPDATES: Updates = Updates { repo: "nocturneop15/RustySalamander-FTP", tag: "ftp-v", changelog: "CHANGELOG.md" };
     // its form needs choices that follow others ("ftp|ftps", a disabled choice counting as its first option)
     const PROGRAM_MIN: &'static str = "0.9.2-beta";
     const NAME: &'static str = n_("FTP / SFTP");

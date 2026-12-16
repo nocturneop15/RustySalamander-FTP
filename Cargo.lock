@@ -1594,7 +1594,7 @@ source = "git+https://github.com/nocturneop15/RustySalamander?tag=v0.9.23-beta#0
 
 [[package]]
 name = "sal-plugin-ftp"
-version = "0.1.3-alpha"
+version = "0.1.4-alpha"
 dependencies = [
  "rcgen",
  "russh",
