@@ -3,17 +3,17 @@ name = "sal-plugin-ftp"
 description = "RustySalamander plugin: files on FTP, FTPS and SFTP servers"
 # the plugin's own version, apart from the program's
 version = "0.1.3-alpha"
-edition.workspace = true
-rust-version.workspace = true
-license.workspace = true
-authors.workspace = true
+edition = "2021"
+rust-version = "1.89"
+license = "GPL-2.0-or-later"
+authors = ["RustySalamander contributors", "Open Salamander Authors (original C++ code)"]
 
-# A DLL the program loads from plugins\ftp\ftp.spl (sal-app's build puts it there).
+# A DLL the program loads from plugins\ftp\ftp.spl (package.ps1 makes the folder).
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
-sal-plugin-api = { path = "../../crates/sal-plugin-api" }
+sal-plugin-api = { git = "https://github.com/nocturneop15/RustySalamander", tag = "v0.9.23-beta" }
 # SFTP: pure-Rust SSH (ring instead of aws-lc-rs, which would need cmake and nasm) and its SFTP client
 russh = { version = "0.63", default-features = false, features = ["ring", "rsa", "flate2"] }
 russh-sftp = "3"
@@ -29,3 +29,11 @@ tempfile = "3"
 tokio = { version = "1", features = ["process", "net"] }
 # the test FTPS server's certificate
 rcgen = { version = "0.13", default-features = false, features = ["ring", "pem"] }
+
+# a repository of its own, not part of a workspace
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "symbols"

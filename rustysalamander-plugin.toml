@@ -1,0 +1,7 @@
+# How RustySalamander lists this plugin when the repository is added in
+# Settings → Plugins → Add repository… (see RustySalamander's docs/PLUGINS.md)
+id = "ftp"
+tag = "ftp-v"
+changelog = "CHANGELOG.md"
+name = { en = "FTP / SFTP", cs = "FTP / SFTP" }
+description = { en = "Connects to FTP, FTPS (FTP with TLS) and SFTP (SSH) servers and works with their files.", cs = "Připojuje se k serverům FTP, FTPS (FTP s TLS) a SFTP (SSH) a pracuje s jejich soubory." }
